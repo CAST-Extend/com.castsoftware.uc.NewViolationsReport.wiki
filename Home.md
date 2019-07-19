@@ -125,7 +125,8 @@ Note: it is possible to change the snapshots to compare in the batch file that g
 
 <a name="expect"></a>
 # What results can you expect?
-There is a sample report under the "Batch\Sample" folder in the extension installation folder.
+
+**There is a sample report under the "Batch\Sample" folder in the extension installation folder.**
 
 ![Summary Sheet](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleSummarySheet.jpg)
 
