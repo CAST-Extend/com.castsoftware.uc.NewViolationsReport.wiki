@@ -53,7 +53,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 <a name="Configuration"></a>
 # Configuration instructions & Operation instructions
 
-**FOR THE REPORT GENERATION IN CAST MANAGEMENT STUDIO**
+## FOR THE REPORT GENERATION IN CAST MANAGEMENT STUDIO
 1. Register this extension with Server Manager as any other extension.
 2. Optional but recommended - Configure the Engineering Dashboard URL in CAST Management Studio
 * Open the _Central Database (Dashboard Service) page_ in CAST Management Studio
@@ -67,7 +67,7 @@ See a example below
 * The report won't be generated in there is only one snapshot (a warning will be issued)
 
 
-**FOR THE REPORT GENERATION IN A WINDOWS COMMAND LINE**
+## FOR THE REPORT GENERATION IN A WINDOWS COMMAND LINE
 1. Go the _Batch_ folder under this extension installation folder in Programdata
 * By default it should be at : _C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.NewViolationsReport.x.x.x\Batch_
 2. Under this folder, there is a _README_ file with all the instructions to run the batch program:
@@ -77,7 +77,21 @@ See a example below
 * Step 2: Configure the new configuration file with a text editor
           
           You must keep the same format and key names as in the configuration file template ApplicationName_Config.txt
-          The configuration file parameters are described below
+          The configuration file parameters are described below:
+                BatchPath: 		Folder path for this tool
+                ReportPath:		Folder path where reports are generated
+                ReportLogPath:		Folder where the log files are saved
+                ApplicationName: 	Name of the application as registered in CAST MS
+                DashboardService: 	Name of the central database (xxxx_central)
+                CSSServer: 		Machine name or IP adress hosting the CSS server
+                userLogin: 		CAST Storage Service user name (operator)
+                database: 		CAST Storage Service database name (postgres)
+                EDURL: 			Engineering Dashboard URL root ending with the domain name (ex: #AED0)								
+                CCSPSQL: 		Full file path for the psql.exe utility
+                SevenZip: 		Full file path for the 7z.exe utility
+                StatusMail: 		Obsolete											
+                ReportMail: 		Obsolete											
+
 * Step 3: Open a Windows command prompt (cmd)
 * Step 4: Go to the folder with the LaunchReportGeneration.bat file
           
@@ -111,7 +125,7 @@ Note: it is possible to change the snapshots to compare in the batch file that g
 
 <a name="expect"></a>
 # What results can you expect?
-[Summary Sheet](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleSummarySheet.jpg)
+![Summary Sheet](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleSummarySheet.jpg)
 
 ![List of New Violations](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleList.jpg)
 
@@ -126,7 +140,7 @@ Note: it is possible to change the snapshots to compare in the batch file that g
 - include a URL link to the fixed violations in the Engineering Dashboard
 
 <a name="RNs"></a>
-## Release Notes
+# Release Notes
 
 ## Version 1.0.1 Release Notes
 * Small bug fixes in the Excel file generation
