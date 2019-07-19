@@ -8,11 +8,7 @@ The extension is published under GNU LGPL v3 open source license
 - [In what situation should you install this extension?](#situation)
 - [CAST AIP versions compatibility](#AIPcompatibility)
 - [Supported DBMS servers](#SupportedDBMS)
-- [Configuration instructions](#Configuration)
-- [Operation instructions](#Operation)
-   - [Source preparation and analysis configuration instructions](#preparation)
-   - [Analysis processing](#Analysis)
-   - [Checks to be performed upon analysis](#Checks)
+- [Configuration instructions & Operation instructions](#Configuration)
 - [What results can you expect?](#expect)
 - [Known issues](#KnownIssues)
 - [Limitations and potential enhancements](#Limitations)
@@ -55,13 +51,13 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 
 <a name="Configuration"></a>
-# Configuration instructions
+# Configuration instructions & Operation instructions
 
 **FOR THE REPORT GENERATION IN CAST MANAGEMENT STUDIO**
 1. Register this extension with Server Manager as any other extension.
 2. Optional but recommended - Configure the Engineering Dashboard URL in CAST Management Studio
 * Open the _Central Database (Dashboard Service) page_ in CAST Management Studio
-* Under the _General _Tab, fill the _URL _field with the Engineering Dashboard URL following the following format:
+* Under the _General_ Tab, fill the _URL_ field with the Engineering Dashboard URL following the following format:
 
 http://**[ENGINEERING-DASHBOARD-URL-TO-CHANGE]**/engineering/index.html#AED **[PUT THE NUMBER HERE]**/
 See a example below
@@ -70,47 +66,46 @@ See a example below
 3. Generate a **second** or more snapshot on a different source code from the previous snapshot 
 * The report won't be generated in there is only one snapshot (a warning will be issued)
 
+
 **FOR THE REPORT GENERATION IN A WINDOWS COMMAND LINE**
-1. Go the _Batch _folder under this extension installation folder in Programdata
-* By default it should be : _C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.NewViolationsReport.x.x.x\Batch_
+1. Go the _Batch_ folder under this extension installation folder in Programdata
+* By default it should be at : _C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.NewViolationsReport.x.x.x\Batch_
+2. Under this folder, there is a _README_ file with all the instructions to run the batch program:
+* Step 1: Copy and rename the configuration file template
+          
+          ApplicationName_Config.txt  --> YourAppName_Config.txt
+* Step 2: Configure the new configuration file with a text editor
+          
+          You must keep the same format and key names as in the configuration file template ApplicationName_Config.txt
+          The configuration file parameters are described below
+* Step 3: Open a Windows command prompt (cmd)
+* Step 4: Go to the folder with the LaunchReportGeneration.bat file
+          
+          By default it should be at : C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.NewViolationsReport.x.x.x\Batch
+* Step 5: Type the following command
 
-<a name="Operation"></a>
-# Operation instructions
+          LaunchReportGeneration.bat ApplicationName_Config.txt
+          or LaunchReportGeneration.bat MyApplication_Config.txt
+          or LaunchReportGeneration.bat C:\MyApp\Config.txt
+* Step 6: Check that the execution is successful
 
-<a name="preparation"></a>
-## Source preparation and analysis configuration instructions
-Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
+          In the command prompt, you should see:
+                Generating the CSV Reports
+                SUCCESSFUL CSV Generation
+                Generating Excel Report on APP_NAME in folder C:\MyReport\Reports
+                Microsoft (R) Windows Script Host Version 5.812
+                Copyright (C) Microsoft Corporation. All rights reserved.
+                
+                Report has been generated: APP_NAME - CAST - CI Review - DATETIME.xlsx
+                SUCCESSFUL Excel Report Generation
 
-<a name="Analysis"></a>
-## Analysis processing
+If there is a problem, check the 2 log files in the log folder path for more details								
+* Step 7: Open the generated Excel file in the report folder
 
-Analysis will be conducted as follow:       
-Follow the process described in [Dataflow SME kit](https://extend.castsoftware.com/V2/packages/com.castsoftware.labs.dataflow.sme.kit)
-
-<a name="Checks"></a>
-## Checks to be performed upon analysis
-
-As for any analysis, the following checks must be performed in order to ensure correct results:       
-* Check the logs described below:     
-**SecurityAnalyzer.log**     
-1) Check that the custom blackbox named **`MessageQueue.dll_2.1.0`** (version will vary) has been loaded correctly as follow:              
-
-2019-06-13 00:44:13,500 INFO  CastIL.Application AddBlackbox Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.msmq.blackboxes\configuration\blackboxes\NET_MSMQ.MessageQueue.blackbox.xml     
-2019-06-13 00:44:13,505 INFO  CastIL.Blackboxes.BlackBoxHelper **Validate Validating MessageQueue.dll_2.1.0**     
-2019-06-13 00:44:13,674 WARN  CastIL.Blackboxes.BlackboxTranslator InstallMethod A method overrides that existing method: [cast#lib]Network.read()     
-...    
-
-
-2) Check that the method `Receive()` is listed in the source methods     :    
-2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.TaintedInputAnalyzer .ctor Start search of flaw sources    
-2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.Utils FindInputs Start search of flaw sources    
-2019-06-13 00:44:14,115 INFO  CastIL.EntryPointFinder FindInputs Starting search of inputs for [cast#lib]Network.read()    
-2019-06-13 00:44:14,357 INFO  CastIL.EntryPointFinder FindInputs Inputs:     
- [cast#lib]Network.read() (373)    
-... (approx. 350 predefined methods listed)    
- [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods    
- **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)**            -- custom definition for Receive() is taken into account. The number (1) indicate the number of calls to this methods in application source code.    
-...    
+          APP_NAME - CAST - CI Review - DATETIME.xlsx Excel report should contain 2 Excel sheets : 
+                 a summary sheet on the new and fixed violations 
+                 a sheet with the list of new and fixed violations between the last 2 snapshots 
+          for the all CAST quality rules that have been checked 
 
 <a name="expect"></a>
 # What results can you expect?
