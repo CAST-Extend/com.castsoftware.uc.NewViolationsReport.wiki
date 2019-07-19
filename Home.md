@@ -107,38 +107,27 @@ If there is a problem, check the 2 log files in the log folder path for more det
                  a sheet with the list of new and fixed violations between the last 2 snapshots 
           for the all CAST quality rules that have been checked 
 
+Note: it is possible to change the snapshots to compare in the batch file that generate the CSV reports
+
 <a name="expect"></a>
 # What results can you expect?
+[Summary Sheet](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleSummarySheet.jpg)
 
-Dataflow analysis will be enabled correctly for .NET applications using MSMQ client to read message from a queue.    
-As a consequence, you may get flaws found in the log, and violations displayed in the Dashboard, as follow:     
-![Sample violation with MSMQ message reading as input](https://github.com/CAST-Extend/com.castsoftware.uc.msmq.blackboxes/blob/master/ED_sample_violation.png?raw=true) 
-
-<a name="rules"></a>
-## List of quality rules
-
-none
-
+![List of New Violations](https://github.com/CAST-Extend/com.castsoftware.uc.NewViolationsReport/raw/master/SampleList.jpg)
 
 <a name="KnownIssues"></a>
 # Known issues
 
-- none
+- None
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
-- define more methods (if other data acquisition methods exist in the assembly System.Messaging.dll)
+- include a URL link to the fixed violations in the Engineering Dashboard
 
 <a name="RNs"></a>
 ## Release Notes
 
-## Version 2.1.0 Release Notes
-* Initial publication
-*  Define Receive() as input method for training exercise purpose, for sample application found at [MSMQ Sample apps](https://github.com/vishivish18/MSMQ).    
-* It can be used in production, provided Receive() is the method used to acquire data from MSMQ.    
-
-
-## Version 2.2.0 Release Notes
-* For future release
+## Version 1.0.1 Release Notes
+* Small bug fixes in the Excel file generation
 
