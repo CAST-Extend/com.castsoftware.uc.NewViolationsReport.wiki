@@ -16,15 +16,15 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension generates an Excel file with the list of new and fixed violations between the last 2 snapshots.
+This extension generates **an Excel file with the list of new and fixed violations between the last 2 snapshots**.
 
 This Excel file contains 2 Excel sheets : 
 * a summary sheet on the new and fixed violations 
 * a sheet with the list of all the new and fixed violations between the last 2 snapshots for the all CAST quality rules that have been checked.
 
-The report can be generated in 2 ways :
-* Automatically generated in CAST Management Studio after a snapshot generation (the extension needs be installed with Server Manager)
-* In a Windows command line executing a batch program (then it can be automated in schedulers like Jenkins)
+The report can be generated **in 2 ways** :
+* Automatically generated **in CAST Management Studio** after a snapshot generation (the extension needs be installed with Server Manager)
+* In **a Windows command line executing a batch program** (then it can be automated in schedulers like Jenkins)
 
 <a name="situation"></a>
 # In what situation should you install this extension?    
@@ -80,13 +80,13 @@ See a example below
           The configuration file parameters are described below:
                 BatchPath: 		Folder path for this tool
                 ReportPath:		Folder path where reports are generated
-                ReportLogPath:		Folder where the log files are saved
+                ReportLogPath:	Folder where the log files are saved
                 ApplicationName: 	Name of the application as registered in CAST MS
                 DashboardService: 	Name of the central database (xxxx_central)
                 CSSServer: 		Machine name or IP adress hosting the CSS server
                 userLogin: 		CAST Storage Service user name (operator)
                 database: 		CAST Storage Service database name (postgres)
-                EDURL: 			Engineering Dashboard URL root ending with the domain name (ex: #AED0)								
+                EDURL: 		Engineering Dashboard URL root ending with the domain name (ex: #AED0)								
                 CCSPSQL: 		Full file path for the psql.exe utility
                 SevenZip: 		Full file path for the 7z.exe utility
                 StatusMail: 		Obsolete											
