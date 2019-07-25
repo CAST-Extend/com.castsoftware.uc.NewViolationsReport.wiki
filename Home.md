@@ -147,4 +147,5 @@ Note: it is possible to change the snapshots to compare in the batch file that g
 
 ## Version 1.0.1 Release Notes
 * Small bug fixes in the Excel file generation
-
+## Version 1.0.2 Release Notes
+* Small bug fixes and small cosmetic improvements
