@@ -149,3 +149,5 @@ Note: it is possible to change the snapshots to compare in the batch file that g
 * Small bug fixes in the Excel file generation
 ## Version 1.0.2 Release Notes
 * Small bug fixes and small cosmetic improvements
+## Version 1.0.3 Release Notes
+* Extension packaging done with an older version of nuget (3.5) compatible with the Extension Downloader.
